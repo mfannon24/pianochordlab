@@ -1,0 +1,136 @@
+/* Piano Chord Lab website. Mobile-first, no framework. Palette matches the app. */
+:root{
+  --indigo:#5b6ee1;--indigo-2:#4453c9;--sky:#38bdf8;--gold:#fbbf24;
+  --bg:#eef1f6;--card:#fff;--ink:#1e2235;--muted:#555b75;--line:#dde2ee;
+  --night:#1c1f3a;--radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--indigo-2)}
+a:focus-visible,summary:focus-visible,.badge:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:#fff;padding:8px 12px;z-index:9}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(238,241,246,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(221,226,238,.7)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:8px}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px;border-radius:8px}
+.top nav a:hover{color:var(--ink);background:#fff}
+.top nav .opt{display:none}
+
+/* hero */
+.hero{padding:40px 0 24px;text-align:center;background:
+  radial-gradient(900px 420px at 10% -10%,#dfe4ff 0%,transparent 60%),
+  radial-gradient(800px 420px at 100% 0%,#fdf3d7 0%,transparent 55%)}
+.hero .icon{width:112px;height:112px;border-radius:25px;margin:0 auto 18px;box-shadow:0 14px 34px rgba(40,50,120,.25)}
+.hero h1{font-size:40px;line-height:1.08;margin:0;letter-spacing:-.02em}
+.tagline{font-size:22px;font-weight:700;margin:8px 0 0;background:linear-gradient(90deg,var(--indigo),var(--indigo-2) 60%,#2b9be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:620px;margin:14px auto 0}
+.cta{margin:24px 0 10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+/* Placeholder until the app is live. Swap for Apple's official badge (see the comment in index.html). */
+.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;
+  border-radius:12px;padding:9px 18px 9px 14px;min-height:48px;font-weight:600;line-height:1.15;text-align:left}
+.badge svg{width:24px;height:24px;flex:none}
+.badge small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.badge span{font-size:17px}
+.facts{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px}
+.facts li{font-size:14px;font-weight:600;color:var(--indigo-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.hero-shot{margin:30px auto 0;max-width:980px}
+
+/* device frame around app screenshots */
+.device{background:#16182a;border-radius:22px;padding:10px;box-shadow:0 22px 50px rgba(40,50,120,.22),inset 0 0 0 2px #2c3050}
+.device img{border-radius:13px;width:100%}
+
+/* feature sections */
+.feature{padding:48px 0;border-top:1px solid var(--line)}
+.feature .wrap{display:grid;gap:26px;align-items:center}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:16px;margin-bottom:10px}
+.feature h2,.section h2{font-size:30px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.feature p{color:var(--muted);margin:0 0 12px}
+.ticks{list-style:none;padding:0;margin:14px 0 0}
+.ticks li{position:relative;padding-left:28px;margin:7px 0}
+.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--gold)}
+.feature:nth-of-type(even) .ticks li::before{background:var(--sky)}
+.pair{display:grid;gap:14px}
+
+/* how it works */
+.section{padding:52px 0;border-top:1px solid var(--line)}
+.section > .wrap > p.intro{color:var(--muted);margin:0 0 22px;max-width:640px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+.steps li{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(30,34,53,.06);counter-increment:s}
+.steps li::before{content:"Step " counter(s);display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo)}
+.steps h3{margin:2px 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+
+/* pricing */
+.price{background:linear-gradient(135deg,var(--night),#2e3480);color:#fff;border-radius:24px;padding:30px 22px;text-align:center}
+.price h2{color:#fff}
+.price .big{font-size:20px;margin:0 0 20px;color:#d9ddff}
+.tiers{display:grid;gap:14px;text-align:left;max-width:760px;margin:0 auto}
+.tier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
+.tier h3{margin:0 0 4px;font-size:19px}
+.tier .amt{font-size:28px;font-weight:800;color:var(--gold);margin:0 0 6px}
+.tier ul{margin:0;padding-left:20px;color:#e6e8ff}
+.tier li{margin:4px 0}
+
+/* faq */
+.faq details{background:var(--card);border-radius:14px;margin:0 0 10px;box-shadow:0 1px 3px rgba(30,34,53,.06)}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 44px 16px 18px;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--indigo)}
+.faq details[open] summary::after{content:"–"}
+.faq h3{display:inline;font-size:17px;margin:0}
+.faq .a{padding:0 18px 16px;color:var(--muted)}
+.faq .a p{margin:0 0 10px}
+
+/* plain pages (support, privacy) */
+.page{max-width:760px;padding-top:36px;padding-bottom:20px}
+.page h1{font-size:34px;line-height:1.15;margin:0 0 10px}
+.page h2{font-size:22px;margin:30px 0 6px}
+.page h3{font-size:18px;margin:22px 0 4px}
+.page p,.page li{color:#3d4360}
+.note{background:#fff7dc;border:1px solid #f2d98a;border-radius:12px;padding:10px 14px;font-size:15px}
+.mail{display:inline-block;background:var(--indigo);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;margin:6px 0}
+mark.todo{background:#ffe58a;padding:0 4px;border-radius:4px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 34px;color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot a{color:var(--muted)}
+
+/* tablet */
+@media (min-width:700px){
+  .top nav .opt{display:inline}
+  .hero{padding:64px 0 32px}
+  .hero h1{font-size:56px}
+  .tagline{font-size:26px}
+  .cta{flex-direction:row;justify-content:center}
+  .device{border-radius:30px;padding:14px}
+  .device img{border-radius:18px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .tiers{grid-template-columns:1fr 1fr}
+  .pair{grid-template-columns:1fr 1fr}
+  .price{padding:40px 34px}
+}
+/* desktop */
+@media (min-width:1000px){
+  .feature{padding:72px 0}
+  .feature .wrap{grid-template-columns:5fr 7fr;gap:52px}
+  .feature.flip .wrap{grid-template-columns:7fr 5fr}
+  .feature.flip .text{order:2}
+  .feature h2,.section h2{font-size:36px}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .hero h1{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Logo C (2026-12-11): same wordmark as the app's top bar: Chord in indigo, gold trail underline */
+.brand .bm-word{font-family:"Avenir Next",Avenir,-apple-system,system-ui,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;position:relative;padding-bottom:5px}
+.brand .bm-c{color:#4453c9}
+.brand .bm-word:after{content:"";position:absolute;left:2px;right:18%;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#fbbf24,rgba(251,191,36,.35) 70%,rgba(251,191,36,0))}
